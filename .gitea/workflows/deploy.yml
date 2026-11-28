@@ -15,7 +15,7 @@ jobs:
     with:
       deploy_host: ${{ vars.DEPLOY_HOST }}
       deploy_path: /home/md/grafana
-      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/md/grafana.git' }}
+      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/home/grafana.git' }}
       deploy_branch: main
       deploy_user: deploy
       health_urls: https://grafana.{HOMELAB_DOMAIN}/api/health
