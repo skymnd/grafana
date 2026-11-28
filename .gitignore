@@ -1,3 +1,5 @@
 .*
 !*.template
 !.gitignore
+!.gitea/
+!.gitea/**

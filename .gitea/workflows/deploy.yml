@@ -1,0 +1,27 @@
+name: Deploy Grafana VM
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 0'
+
+concurrency:
+  group: grafana-vm-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: home/ansible/.gitea/workflows/deploy.yml@main
+    with:
+      deploy_host: ${{ vars.DEPLOY_HOST }}
+      deploy_path: /home/md/grafana
+      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/md/grafana.git' }}
+      deploy_branch: main
+      deploy_user: deploy
+      health_urls: https://grafana.{HOMELAB_DOMAIN}/api/health
+      health_delay: 45
+      rollback_service: grafana
+    secrets:
+      ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
+      ssh_private_key_passphrase: ${{ secrets.SSH_PRIVATE_KEY_PASSPHRASE }}
+      deploy_known_hosts: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
