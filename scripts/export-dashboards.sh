@@ -25,6 +25,7 @@ OUTPUT_DIR="$(cd "$OUTPUT_DIR" && pwd)"
 # Keep the token out of argv/logs by passing the header through stdin config.
 api() {
   curl --silent --show-error --fail-with-body --max-time 30 \
+    --retry 5 --retry-delay 2 --retry-connrefused --retry-all-errors \
     --config <(printf 'header = "Authorization: Bearer %s"\n' "$GRAFANA_TOKEN") \
     "$GRAFANA_URL$1"
 }
