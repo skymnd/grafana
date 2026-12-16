@@ -23,11 +23,17 @@ mkdir -p "$OUTPUT_DIR"
 OUTPUT_DIR="$(cd "$OUTPUT_DIR" && pwd)"
 
 # Keep the token out of argv/logs by passing the header through stdin config.
+# Accepts several paths and fetches them in one curl call, which reuses a
+# single connection. Some firewalls limit new connections per source IP.
 api() {
-  curl --silent --show-error --fail-with-body --max-time 30 \
+  local urls=() path
+  for path in "$@"; do
+    urls+=("$GRAFANA_URL$path")
+  done
+  curl --silent --show-error --fail-with-body --fail-early --max-time 30 \
     --retry 5 --retry-delay 2 --retry-connrefused --retry-all-errors \
     --config <(printf 'header = "Authorization: Bearer %s"\n' "$GRAFANA_TOKEN") \
-    "$GRAFANA_URL$1"
+    "${urls[@]}"
 }
 
 slugify() {
@@ -50,9 +56,26 @@ while :; do
   page=$((page + 1))
 done
 
-declare -A written=()
+# Refuse to continue with nothing found, or the cleanup below would delete
+# every exported file (e.g. when the token cannot see any dashboards).
+if [ "${#uids[@]}" -eq 0 ]; then
+  echo "error: no dashboards found; check the token's permissions" >&2
+  exit 1
+fi
+
+# Fetch all dashboards in one call and save them to a temp file. The response
+# is a stream of JSON documents, one per dashboard, in the same order as uids.
+paths=()
 for uid in "${uids[@]}"; do
-  body="$(api "/api/dashboards/uid/${uid}")"
+  paths+=("/api/dashboards/uid/${uid}")
+done
+bodies_file="$(mktemp)"
+trap 'rm -f "$bodies_file"' EXIT
+api "${paths[@]}" >"$bodies_file"
+
+declare -A written=()
+while IFS= read -r body; do
+  uid="$(jq -r '.dashboard.uid' <<<"$body")"
   title="$(jq -r '.dashboard.title' <<<"$body")"
   folder="$(jq -r '.meta.folderTitle // "General"' <<<"$body")"
 
@@ -67,7 +90,7 @@ for uid in "${uids[@]}"; do
   jq -S 'del(.dashboard.id, .dashboard.version) | .dashboard' <<<"$body" >"$file"
   written["$file"]=1
   echo "exported: ${file#"$OUTPUT_DIR"/}"
-done
+done < <(jq -c . "$bodies_file")
 
 # Remove files for dashboards that no longer exist.
 while IFS= read -r -d '' f; do
