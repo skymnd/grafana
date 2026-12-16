@@ -15,14 +15,52 @@ SSO via Authentik.
 
 ## Dashboards
 
-I mostly don't have any custom dashboards, just imported ones:
+Dashboards are edited in the Grafana UI and live in the `grafana_storage`
+volume. Git holds a backup with history in `dashboards/<folder>/<title>.json`.
+Nothing is provisioned from these files, so the repo never changes Grafana.
+
+Imported dashboards:
 - [Authentik](https://grafana.com/grafana/dashboards/14837-authentik/)
 - [Traefik](https://grafana.com/grafana/dashboards/17346-traefik-official-standalone-dashboard/)
 - [Prometheus](https://grafana.com/grafana/dashboards/19268-prometheus/)
 - [Gitea](https://grafana.com/grafana/dashboards/13192-gitea/)
 - [Crowdsec](https://github.com/crowdsecurity/grafana-dashboards)
 
-Perhaps in the future I will store the json for custom dashboards here.
+### Exporting
+
+The `Export Grafana dashboards` workflow runs weekly (Saturday 23:00) and can be
+started manually. It runs `scripts/export-dashboards.sh` and commits any change
+under `dashboards/` to the default branch as `grafana-bot`. Dashboards that were
+deleted in Grafana are removed from the repo.
+
+To run it by hand (needs `curl` and `jq`):
+
+```sh
+GRAFANA_URL=https://grafana.domain.tld GRAFANA_TOKEN=<token> ./scripts/export-dashboards.sh
+```
+
+Setup:
+1. In Grafana, go to Administration > Users and access > Service accounts.
+   Create an account with the `Viewer` role and add a token.
+2. In Gitea, create a `grafana-bot` user and give it Write access to the Code
+   section of this repo (for example through a team that includes the repo). If
+   the default branch is protected, add the bot to the push allowlist.
+3. Create an access token for `grafana-bot` with the `write:repository` scope.
+4. In the Gitea repo settings, add the secrets `GRAFANA_URL`, `GRAFANA_TOKEN`
+   and `PUSH_TOKEN` (the token from step 3). All three are required. The
+   Actions runner must be able to reach `GRAFANA_URL`.
+
+### Restoring
+
+In Grafana, go to Dashboards > New > Import and upload the JSON file.
+The `uid` is kept, so the dashboard keeps its URL. Imported dashboards may ask
+you to pick a data source.
+
+### Future
+
+If data sources and alerts move to Terraform, give the data sources explicit
+UIDs so restored dashboards keep working. If git should become the source of
+truth, dashboards can be loaded with Grafana file provisioning instead.
 
 ## Access
 
