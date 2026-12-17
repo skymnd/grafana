@@ -56,7 +56,7 @@
         }
       },
       "gridPos": {
-        "h": 4,
+        "h": 5,
         "w": 6,
         "x": 0,
         "y": 1
@@ -79,7 +79,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -117,7 +117,7 @@
         }
       },
       "gridPos": {
-        "h": 4,
+        "h": 5,
         "w": 6,
         "x": 6,
         "y": 1
@@ -140,7 +140,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -178,7 +178,7 @@
         }
       },
       "gridPos": {
-        "h": 4,
+        "h": 5,
         "w": 6,
         "x": 12,
         "y": 1
@@ -201,7 +201,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -239,7 +239,7 @@
         }
       },
       "gridPos": {
-        "h": 4,
+        "h": 5,
         "w": 6,
         "x": 18,
         "y": 1
@@ -262,7 +262,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -275,167 +275,6 @@
       ],
       "title": "Exporter runtime",
       "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "footer": {
-              "reducers": []
-            },
-            "inspect": false
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 6,
-        "w": 12,
-        "x": 0,
-        "y": 5
-      },
-      "id": 6,
-      "options": {
-        "cellHeight": "sm",
-        "showHeader": true
-      },
-      "pluginVersion": "13.0.8",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "up{job=\"nextcloud\"}",
-          "legendFormat": "{{instance}}",
-          "refId": "A"
-        }
-      ],
-      "title": "Target status",
-      "type": "table"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "s"
-        }
-      },
-      "gridPos": {
-        "h": 6,
-        "w": 12,
-        "x": 12,
-        "y": 5
-      },
-      "id": 7,
-      "options": {
-        "annotations": {
-          "clustering": -1,
-          "multiLane": false
-        },
-        "drawStyle": "line",
-        "fillOpacity": 10,
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "lineInterpolation": "linear",
-        "showPoints": "auto",
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "multi",
-          "sort": "desc"
-        }
-      },
-      "pluginVersion": "13.0.8",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "scrape_duration_seconds{job=\"nextcloud\"}",
-          "legendFormat": "{{instance}}",
-          "refId": "A"
-        }
-      ],
-      "title": "Scrape duration",
-      "type": "timeseries"
     },
     {
       "datasource": {
@@ -499,9 +338,9 @@
       },
       "gridPos": {
         "h": 7,
-        "w": 24,
+        "w": 12,
         "x": 0,
-        "y": 11
+        "y": 6
       },
       "id": 8,
       "options": {
@@ -525,7 +364,7 @@
           "sort": "desc"
         }
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -559,12 +398,115 @@
       "type": "timeseries"
     },
     {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "s"
+        }
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 6
+      },
+      "id": 7,
+      "options": {
+        "annotations": {
+          "clustering": -1,
+          "multiLane": false
+        },
+        "drawStyle": "line",
+        "fillOpacity": 10,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "lineInterpolation": "linear",
+        "showPoints": "auto",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "scrape_duration_seconds{job=\"nextcloud\"}",
+          "legendFormat": "{{instance}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Scrape duration",
+      "type": "timeseries"
+    },
+    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 18
+        "y": 13
       },
       "id": 34,
       "title": "2. Users & Activity",
@@ -634,7 +576,7 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 19
+        "y": 14
       },
       "id": 10,
       "options": {
@@ -658,7 +600,7 @@
           "sort": "desc"
         }
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -737,7 +679,7 @@
         "h": 7,
         "w": 12,
         "x": 12,
-        "y": 19
+        "y": 14
       },
       "id": 11,
       "options": {
@@ -761,7 +703,7 @@
           "sort": "desc"
         }
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -840,7 +782,7 @@
         "h": 7,
         "w": 8,
         "x": 0,
-        "y": 26
+        "y": 21
       },
       "id": 12,
       "options": {
@@ -864,7 +806,7 @@
           "sort": "desc"
         }
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -906,7 +848,7 @@
         "h": 7,
         "w": 8,
         "x": 8,
-        "y": 26
+        "y": 21
       },
       "id": 13,
       "options": {
@@ -926,7 +868,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -967,7 +909,7 @@
         "h": 7,
         "w": 8,
         "x": 16,
-        "y": 26
+        "y": 21
       },
       "id": 14,
       "options": {
@@ -987,7 +929,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1007,7 +949,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 33
+        "y": 28
       },
       "id": 35,
       "title": "3. Files & Storage",
@@ -1077,7 +1019,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 34
+        "y": 29
       },
       "id": 16,
       "options": {
@@ -1101,7 +1043,7 @@
           "sort": "desc"
         }
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1122,7 +1064,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 42
+        "y": 37
       },
       "id": 36,
       "title": "4. Nextcloud Instance",
@@ -1152,10 +1094,10 @@
         }
       },
       "gridPos": {
-        "h": 4,
+        "h": 6,
         "w": 6,
         "x": 0,
-        "y": 43
+        "y": 38
       },
       "id": 18,
       "options": {
@@ -1175,7 +1117,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1213,10 +1155,10 @@
         }
       },
       "gridPos": {
-        "h": 4,
+        "h": 6,
         "w": 6,
         "x": 6,
-        "y": 43
+        "y": 38
       },
       "id": 19,
       "options": {
@@ -1236,7 +1178,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1286,14 +1228,15 @@
         "h": 6,
         "w": 12,
         "x": 12,
-        "y": 43
+        "y": 38
       },
       "id": 20,
       "options": {
         "cellHeight": "sm",
-        "showHeader": true
+        "showHeader": true,
+        "zebraStriping": false
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1314,7 +1257,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 49
+        "y": 44
       },
       "id": 37,
       "title": "5. Apps & Features",
@@ -1344,10 +1287,10 @@
         }
       },
       "gridPos": {
-        "h": 4,
+        "h": 8,
         "w": 6,
         "x": 0,
-        "y": 50
+        "y": 45
       },
       "id": 22,
       "options": {
@@ -1367,7 +1310,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1414,17 +1357,18 @@
         }
       },
       "gridPos": {
-        "h": 9,
+        "h": 8,
         "w": 18,
         "x": 6,
-        "y": 50
+        "y": 45
       },
       "id": 23,
       "options": {
         "cellHeight": "sm",
-        "showHeader": true
+        "showHeader": true,
+        "zebraStriping": false
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1445,7 +1389,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 59
+        "y": 53
       },
       "id": 38,
       "title": "6. Background Jobs",
@@ -1475,10 +1419,10 @@
         }
       },
       "gridPos": {
-        "h": 4,
+        "h": 7,
         "w": 6,
         "x": 0,
-        "y": 60
+        "y": 54
       },
       "id": 25,
       "options": {
@@ -1498,7 +1442,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1574,9 +1518,9 @@
       },
       "gridPos": {
         "h": 7,
-        "w": 16,
-        "x": 8,
-        "y": 60
+        "w": 18,
+        "x": 6,
+        "y": 54
       },
       "id": 26,
       "options": {
@@ -1600,7 +1544,7 @@
           "sort": "desc"
         }
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1621,7 +1565,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 67
+        "y": 61
       },
       "id": 39,
       "title": "7. Security & Authentication",
@@ -1688,10 +1632,10 @@
         }
       },
       "gridPos": {
-        "h": 7,
+        "h": 8,
         "w": 12,
         "x": 0,
-        "y": 68
+        "y": 62
       },
       "id": 28,
       "options": {
@@ -1715,7 +1659,7 @@
           "sort": "desc"
         }
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1766,14 +1710,15 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 68
+        "y": 62
       },
       "id": 29,
       "options": {
         "cellHeight": "sm",
-        "showHeader": true
+        "showHeader": true,
+        "zebraStriping": false
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1794,7 +1739,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 76
+        "y": 70
       },
       "id": 40,
       "title": "8. Exporter / Metrics Health",
@@ -1864,7 +1809,7 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 77
+        "y": 71
       },
       "id": 31,
       "options": {
@@ -1888,7 +1833,7 @@
           "sort": "desc"
         }
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1967,7 +1912,7 @@
         "h": 7,
         "w": 12,
         "x": 12,
-        "y": 77
+        "y": 71
       },
       "id": 32,
       "options": {
@@ -1991,7 +1936,7 @@
           "sort": "desc"
         }
       },
-      "pluginVersion": "13.0.8",
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
