@@ -1442,7 +1442,7 @@
             "type": "prometheus",
             "uid": "$DS_PROMETHEUS_MAIN"
           },
-          "expr": "min(probe_success{job=\"truenas\"})",
+          "expr": "min(probe_success{job=\"truenas\",instance=\"https://truenas\"})",
           "instant": true,
           "refId": "A"
         }
@@ -1494,6 +1494,85 @@
         "h": 4,
         "w": 4,
         "x": 12,
+        "y": 14
+      },
+      "id": 44,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(probe_success{job=\"truenas\",instance=\"https://truenas-backup\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "truenas-backup",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
         "y": 14
       },
       "id": 25,
@@ -1572,7 +1651,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 16,
+        "x": 20,
         "y": 14
       },
       "id": 19,
@@ -1651,8 +1730,8 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 20,
-        "y": 14
+        "x": 0,
+        "y": 18
       },
       "id": 22,
       "options": {
@@ -1693,7 +1772,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 18
+        "y": 22
       },
       "id": 43,
       "title": "Services currently down",
@@ -1740,7 +1819,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 19
+        "y": 23
       },
       "id": 41,
       "options": {
