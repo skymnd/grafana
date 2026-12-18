@@ -1199,26 +1199,12 @@
       },
       "fieldConfig": {
         "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "footer": {
-              "reducers": []
-            },
-            "inspect": false
-          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "text",
                 "value": 0
-              },
-              {
-                "color": "red",
-                "value": 80
               }
             ]
           }
@@ -1232,9 +1218,21 @@
       },
       "id": 20,
       "options": {
-        "cellHeight": "sm",
-        "showHeader": true,
-        "zebraStriping": false
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^full_version$/",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
       },
       "pluginVersion": "13.3.2",
       "targets": [
@@ -1244,12 +1242,27 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "expr": "nextcloud_instance_info{job=\"nextcloud\"}",
-          "legendFormat": "{{full_version}} | major {{major_version}} | installed={{installed}}",
+          "format": "table",
+          "instant": true,
+          "range": false,
           "refId": "A"
         }
       ],
-      "title": "Instance information",
-      "type": "table"
+      "title": "Nextcloud version",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {
+              "full_version": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "stat"
     },
     {
       "collapsed": false,
@@ -1376,11 +1389,44 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "expr": "nextcloud_app_enabled{job=\"nextcloud\"}",
-          "legendFormat": "{{app_id}} v{{version}}",
+          "format": "table",
+          "instant": true,
+          "range": false,
           "refId": "A"
         }
       ],
       "title": "Enabled Nextcloud apps",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {
+              "app_id": true,
+              "version": true
+            },
+            "indexByName": {
+              "app_id": 0,
+              "version": 1
+            },
+            "renameByName": {
+              "app_id": "App",
+              "version": "Version"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "App"
+              }
+            ]
+          }
+        }
+      ],
       "type": "table"
     },
     {
@@ -1726,11 +1772,44 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "expr": "nextcloud_app_enabled{job=\"nextcloud\",app_id=~\"bruteforcesettings|twofactor_backupcodes|twofactor_totp|twofactor_webauthn|user_oidc|password_policy|guests|oauth2\"}",
-          "legendFormat": "{{app_id}} v{{version}}",
+          "format": "table",
+          "instant": true,
+          "range": false,
           "refId": "A"
         }
       ],
       "title": "Security-related enabled apps",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {
+              "app_id": true,
+              "version": true
+            },
+            "indexByName": {
+              "app_id": 0,
+              "version": 1
+            },
+            "renameByName": {
+              "app_id": "App",
+              "version": "Version"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": {},
+            "sort": [
+              {
+                "field": "App"
+              }
+            ]
+          }
+        }
+      ],
       "type": "table"
     },
     {
