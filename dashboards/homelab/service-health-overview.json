@@ -22,27 +22,26 @@
   "panels": [
     {
       "datasource": {
-        "type": "datasource",
+        "type": "mixed",
         "uid": "-- Mixed --"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 0
+                  "index": 0,
+                  "text": "DOWN"
                 },
                 "1": {
-                  "text": "UP",
                   "color": "green",
-                  "index": 1
+                  "index": 1,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
           ],
           "thresholds": {
@@ -50,14 +49,15 @@
             "steps": [
               {
                 "color": "red",
-                "value": null
+                "value": 0
               },
               {
                 "color": "green",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -72,6 +72,7 @@
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -79,8 +80,11 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -88,9 +92,9 @@
             "uid": "$DS_PROMETHEUS_MAIN"
           },
           "expr": "min((up{job!~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"} or probe_success{job=~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"}))",
+          "hide": true,
           "instant": true,
-          "refId": "A",
-          "hide": true
+          "refId": "A"
         },
         {
           "datasource": {
@@ -98,9 +102,9 @@
             "uid": "$DS_PROMETHEUS_NC"
           },
           "expr": "min(up)",
+          "hide": true,
           "instant": true,
-          "refId": "B",
-          "hide": true
+          "refId": "B"
         },
         {
           "datasource": {
@@ -145,21 +149,21 @@
     },
     {
       "datasource": {
-        "type": "datasource",
+        "type": "mixed",
         "uid": "-- Mixed --"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "color": "green",
-                "value": null
+                "value": 0
               }
             ]
-          }
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -174,6 +178,7 @@
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -181,8 +186,11 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -190,9 +198,9 @@
             "uid": "$DS_PROMETHEUS_MAIN"
           },
           "expr": "sum((up{job!~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"} or probe_success{job=~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"}) == 1)",
+          "hide": true,
           "instant": true,
-          "refId": "A",
-          "hide": true
+          "refId": "A"
         },
         {
           "datasource": {
@@ -200,9 +208,9 @@
             "uid": "$DS_PROMETHEUS_NC"
           },
           "expr": "sum(up == 1)",
+          "hide": true,
           "instant": true,
-          "refId": "B",
-          "hide": true
+          "refId": "B"
         },
         {
           "datasource": {
@@ -253,7 +261,7 @@
         "x": 0,
         "y": 5
       },
-      "id": 4,
+      "id": 42,
       "title": "Service coverage",
       "type": "row"
     },
@@ -264,22 +272,21 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 0
+                  "index": 0,
+                  "text": "DOWN"
                 },
                 "1": {
-                  "text": "UP",
                   "color": "green",
-                  "index": 1
+                  "index": 1,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
           ],
           "thresholds": {
@@ -287,14 +294,15 @@
             "steps": [
               {
                 "color": "red",
-                "value": null
+                "value": 0
               },
               {
                 "color": "green",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -302,756 +310,6 @@
         "w": 4,
         "x": 0,
         "y": 6
-      },
-      "id": 10,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(up{job=\"authentik\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "authentik",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 6
-      },
-      "id": 11,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(up{job=\"crowdsec\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "crowdsec",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 6
-      },
-      "id": 12,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(up{job=\"gitea\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "gitea",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
-        "y": 6
-      },
-      "id": 13,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(up{job=\"grafana\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "grafana",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 16,
-        "y": 6
-      },
-      "id": 14,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(up{job=\"immich\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "immich",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 20,
-        "y": 6
-      },
-      "id": 15,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(up{job=\"internet_speed\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "internet_speed",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 0,
-        "y": 10
-      },
-      "id": 16,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(up{job=\"prometheus\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "prometheus",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 10
-      },
-      "id": 17,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(up{job=\"traefik\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "traefik",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 10
-      },
-      "id": 18,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(up{job=\"traefik_public\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "traefik_public",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
-        "y": 10
-      },
-      "id": 19,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "auto"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_MAIN"
-          },
-          "expr": "min(probe_success{job=\"vaultwarden\"})",
-          "instant": true,
-          "refId": "A"
-        }
-      ],
-      "title": "vaultwarden",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN",
-                  "color": "red",
-                  "index": 0
-                },
-                "1": {
-                  "text": "UP",
-                  "color": "green",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          }
-        }
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 16,
-        "y": 10
       },
       "id": 20,
       "options": {
@@ -1059,6 +317,7 @@
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1066,8 +325,11 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1089,22 +351,21 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 0
+                  "index": 0,
+                  "text": "DOWN"
                 },
                 "1": {
-                  "text": "UP",
                   "color": "green",
-                  "index": 1
+                  "index": 1,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
           ],
           "thresholds": {
@@ -1112,21 +373,22 @@
             "steps": [
               {
                 "color": "red",
-                "value": null
+                "value": 0
               },
               {
                 "color": "green",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 20,
-        "y": 10
+        "x": 4,
+        "y": 6
       },
       "id": 21,
       "options": {
@@ -1134,6 +396,7 @@
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1141,8 +404,11 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1164,22 +430,21 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 0
+                  "index": 0,
+                  "text": "DOWN"
                 },
                 "1": {
-                  "text": "UP",
                   "color": "green",
-                  "index": 1
+                  "index": 1,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
           ],
           "thresholds": {
@@ -1187,28 +452,30 @@
             "steps": [
               {
                 "color": "red",
-                "value": null
+                "value": 0
               },
               {
                 "color": "green",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 0,
-        "y": 14
+        "x": 8,
+        "y": 6
       },
-      "id": 22,
+      "id": 10,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1216,20 +483,23 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
             "uid": "$DS_PROMETHEUS_MAIN"
           },
-          "expr": "min(probe_success{job=\"wgdashboard\"})",
+          "expr": "min(up{job=\"authentik\"})",
           "instant": true,
           "refId": "A"
         }
       ],
-      "title": "wgdashboard",
+      "title": "authentik",
       "type": "stat"
     },
     {
@@ -1239,22 +509,21 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 0
+                  "index": 0,
+                  "text": "DOWN"
                 },
                 "1": {
-                  "text": "UP",
                   "color": "green",
-                  "index": 1
+                  "index": 1,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
           ],
           "thresholds": {
@@ -1262,28 +531,30 @@
             "steps": [
               {
                 "color": "red",
-                "value": null
+                "value": 0
               },
               {
                 "color": "green",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 4,
-        "y": 14
+        "x": 12,
+        "y": 6
       },
-      "id": 23,
+      "id": 11,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1291,8 +562,406 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(up{job=\"crowdsec\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "crowdsec",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 6
+      },
+      "id": 12,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(up{job=\"gitea\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "gitea",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 6
+      },
+      "id": 13,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(up{job=\"grafana\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "grafana",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 10
+      },
+      "id": 14,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(up{job=\"immich\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "immich",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 10
+      },
+      "id": 15,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(up{job=\"internet_speed\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "internet_speed",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 10
+      },
+      "id": 23,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1310,26 +979,25 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_MAIN"
+        "uid": "$DS_PROMETHEUS_NC"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 0
+                  "index": 0,
+                  "text": "DOWN"
                 },
                 "1": {
-                  "text": "UP",
                   "color": "green",
-                  "index": 1
+                  "index": 1,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
           ],
           "thresholds": {
@@ -1337,14 +1005,410 @@
             "steps": [
               {
                 "color": "red",
-                "value": null
+                "value": 0
               },
               {
                 "color": "green",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 10
+      },
+      "id": 26,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_NC"
+          },
+          "expr": "min(up{job=\"nextcloud\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "nextcloud",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 10
+      },
+      "id": 16,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(up{job=\"prometheus\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "prometheus",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_NC"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 10
+      },
+      "id": 27,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_NC"
+          },
+          "expr": "min(up{job=\"prometheus\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "prometheus-nc",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 14
+      },
+      "id": 17,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(up{job=\"traefik\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "traefik",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 14
+      },
+      "id": 18,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(up{job=\"traefik_public\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "traefik_public",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -1359,6 +1423,7 @@
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1366,8 +1431,11 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1389,22 +1457,21 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 0
+                  "index": 0,
+                  "text": "DOWN"
                 },
                 "1": {
-                  "text": "UP",
                   "color": "green",
-                  "index": 1
+                  "index": 1,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
           ],
           "thresholds": {
@@ -1412,14 +1479,15 @@
             "steps": [
               {
                 "color": "red",
-                "value": null
+                "value": 0
               },
               {
                 "color": "green",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -1434,6 +1502,7 @@
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1441,8 +1510,11 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1460,26 +1532,25 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_NC"
+        "uid": "$DS_PROMETHEUS_MAIN"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 0
+                  "index": 0,
+                  "text": "DOWN"
                 },
                 "1": {
-                  "text": "UP",
                   "color": "green",
-                  "index": 1
+                  "index": 1,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
           ],
           "thresholds": {
@@ -1487,14 +1558,15 @@
             "steps": [
               {
                 "color": "red",
-                "value": null
+                "value": 0
               },
               {
                 "color": "green",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -1503,12 +1575,13 @@
         "x": 16,
         "y": 14
       },
-      "id": 26,
+      "id": 19,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1516,45 +1589,47 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_NC"
+            "uid": "$DS_PROMETHEUS_MAIN"
           },
-          "expr": "min(up{job=\"nextcloud\"})",
+          "expr": "min(probe_success{job=\"vaultwarden\"})",
           "instant": true,
           "refId": "A"
         }
       ],
-      "title": "nextcloud",
+      "title": "vaultwarden",
       "type": "stat"
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_NC"
+        "uid": "$DS_PROMETHEUS_MAIN"
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "DOWN",
                   "color": "red",
-                  "index": 0
+                  "index": 0,
+                  "text": "DOWN"
                 },
                 "1": {
-                  "text": "UP",
                   "color": "green",
-                  "index": 1
+                  "index": 1,
+                  "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
           ],
           "thresholds": {
@@ -1562,14 +1637,15 @@
             "steps": [
               {
                 "color": "red",
-                "value": null
+                "value": 0
               },
               {
                 "color": "green",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -1578,12 +1654,13 @@
         "x": 20,
         "y": 14
       },
-      "id": 27,
+      "id": 22,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1591,20 +1668,23 @@
           "fields": "",
           "values": false
         },
-        "textMode": "auto"
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "$DS_PROMETHEUS_NC"
+            "uid": "$DS_PROMETHEUS_MAIN"
           },
-          "expr": "min(up{job=\"prometheus\"})",
+          "expr": "min(probe_success{job=\"wgdashboard\"})",
           "instant": true,
           "refId": "A"
         }
       ],
-      "title": "prometheus-nc",
+      "title": "wgdashboard",
       "type": "stat"
     },
     {
@@ -1615,30 +1695,46 @@
         "x": 0,
         "y": 18
       },
-      "id": 40,
+      "id": 43,
       "title": "Services currently down",
       "type": "row"
     },
     {
       "datasource": {
-        "type": "datasource",
+        "type": "mixed",
         "uid": "-- Mixed --"
       },
       "fieldConfig": {
         "defaults": {
-          "noValue": "All services are up",
+          "color": {
+            "fixedColor": "red",
+            "mode": "fixed"
+          },
           "custom": {
             "align": "auto",
             "cellOptions": {
               "type": "color-text"
-            }
+            },
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
           },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "red"
+          "noValue": "All services are up",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
           }
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 9,
@@ -1649,17 +1745,16 @@
       "id": 41,
       "options": {
         "cellHeight": "sm",
-        "footer": {
-          "show": false
-        },
         "showHeader": true,
         "sortBy": [
           {
             "desc": false,
             "displayName": "Service"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
+      "pluginVersion": "13.3.2",
       "targets": [
         {
           "datasource": {
@@ -1667,9 +1762,9 @@
             "uid": "$DS_PROMETHEUS_MAIN"
           },
           "expr": "(up{job!~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"} or probe_success{job=~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"}) == 0",
+          "format": "table",
           "instant": true,
-          "refId": "A",
-          "format": "table"
+          "refId": "A"
         },
         {
           "datasource": {
@@ -1677,9 +1772,9 @@
             "uid": "$DS_PROMETHEUS_NC"
           },
           "expr": "up == 0",
+          "format": "table",
           "instant": true,
-          "refId": "B",
-          "format": "table"
+          "refId": "B"
         }
       ],
       "title": "Services currently down",
@@ -1694,17 +1789,17 @@
             "excludeByName": {
               "Time": true,
               "Value": true,
-              "__name__": true,
               "Value #A": true,
-              "Value #B": true
+              "Value #B": true,
+              "__name__": true
+            },
+            "indexByName": {
+              "instance": 1,
+              "job": 0
             },
             "renameByName": {
               "instance": "Target",
               "job": "Service"
-            },
-            "indexByName": {
-              "job": 0,
-              "instance": 1
             }
           }
         }
@@ -1736,7 +1831,7 @@
         "name": "DS_PROMETHEUS_MAIN",
         "options": [],
         "query": "prometheus",
-        "refresh": 0,
+        "refresh": 1,
         "regex": "",
         "skipUrlSync": false,
         "type": "datasource"
@@ -1754,7 +1849,7 @@
         "name": "DS_PROMETHEUS_NC",
         "options": [],
         "query": "prometheus",
-        "refresh": 0,
+        "refresh": 1,
         "regex": "",
         "skipUrlSync": false,
         "type": "datasource"
