@@ -19,44 +19,21 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
+  "links": [],
   "liveNow": false,
   "panels": [
     {
-      "id": 1,
-      "type": "stat",
-      "title": "ntfy status",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 0,
-        "y": 0
       },
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "unit": "short",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "green",
-                "value": 1
-              }
-            ]
-          },
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
                   "color": "red",
@@ -68,12 +45,33 @@
                   "index": 1,
                   "text": "UP"
                 }
-              }
+              },
+              "type": "value"
             }
-          ]
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
@@ -99,18 +97,36 @@
           },
           "editorMode": "code",
           "expr": "min(up{job=\"ntfy\"})",
-          "refId": "A",
-          "instant": true
+          "instant": true,
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "ntfy status",
+      "type": "stat"
     },
     {
-      "id": 2,
-      "type": "stat",
-      "title": "Messages published",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -118,26 +134,7 @@
         "x": 4,
         "y": 0
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "unit": "short",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "mappings": [],
-          "decimals": 0
-        },
-        "overrides": []
-      },
+      "id": 2,
       "options": {
         "colorMode": "none",
         "graphMode": "none",
@@ -163,37 +160,30 @@
           },
           "editorMode": "code",
           "expr": "sum(increase(ntfy_messages_published_success[$__range]))",
-          "refId": "A",
-          "instant": true
+          "instant": true,
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Messages published",
+      "type": "stat"
     },
     {
-      "id": 3,
-      "type": "stat",
-      "title": "Failed publishes",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 0
       },
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "unit": "short",
+          "decimals": 0,
+          "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               },
               {
                 "color": "red",
@@ -201,11 +191,17 @@
               }
             ]
           },
-          "mappings": [],
-          "decimals": 0
+          "unit": "short"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "id": 3,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
@@ -231,18 +227,35 @@
           },
           "editorMode": "code",
           "expr": "sum(increase(ntfy_messages_published_failure[$__range]))",
-          "refId": "A",
-          "instant": true
+          "instant": true,
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Failed publishes",
+      "type": "stat"
     },
     {
-      "id": 4,
-      "type": "stat",
-      "title": "Subscribers",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -250,25 +263,7 @@
         "x": 12,
         "y": 0
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "unit": "short",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "mappings": []
-        },
-        "overrides": []
-      },
+      "id": 4,
       "options": {
         "colorMode": "none",
         "graphMode": "none",
@@ -294,18 +289,35 @@
           },
           "editorMode": "code",
           "expr": "ntfy_subscribers_total{job=\"ntfy\"}",
-          "refId": "A",
-          "instant": true
+          "instant": true,
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Subscribers",
+      "type": "stat"
     },
     {
-      "id": 5,
-      "type": "stat",
-      "title": "Topics",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -313,25 +325,7 @@
         "x": 16,
         "y": 0
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "unit": "short",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "mappings": []
-        },
-        "overrides": []
-      },
+      "id": 5,
       "options": {
         "colorMode": "none",
         "graphMode": "none",
@@ -357,18 +351,35 @@
           },
           "editorMode": "code",
           "expr": "ntfy_topics_total{job=\"ntfy\"}",
-          "refId": "A",
-          "instant": true
+          "instant": true,
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Topics",
+      "type": "stat"
     },
     {
-      "id": 6,
-      "type": "stat",
-      "title": "Users",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -376,25 +387,7 @@
         "x": 20,
         "y": 0
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "unit": "short",
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "mappings": []
-        },
-        "overrides": []
-      },
+      "id": 6,
       "options": {
         "colorMode": "none",
         "graphMode": "none",
@@ -420,18 +413,51 @@
           },
           "editorMode": "code",
           "expr": "ntfy_users_total{job=\"ntfy\"}",
-          "refId": "A",
-          "instant": true
+          "instant": true,
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Users",
+      "type": "stat"
     },
     {
-      "id": 7,
-      "type": "timeseries",
-      "title": "Messages published per minute",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "description": "Messages accepted and rejected by ntfy, per minute.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 8,
@@ -439,40 +465,7 @@
         "x": 0,
         "y": 4
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "showPoints": "never",
-            "spanNulls": false,
-            "axisPlacement": "auto",
-            "pointSize": 5,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            }
-          },
-          "unit": "short",
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 7,
       "options": {
         "legend": {
           "calcs": [
@@ -496,9 +489,9 @@
           },
           "editorMode": "code",
           "expr": "sum(rate(ntfy_messages_published_success[5m])) * 60",
-          "refId": "A",
+          "legendFormat": "published",
           "range": true,
-          "legendFormat": "published"
+          "refId": "A"
         },
         {
           "datasource": {
@@ -507,20 +500,52 @@
           },
           "editorMode": "code",
           "expr": "sum(rate(ntfy_messages_published_failure[5m])) * 60",
-          "refId": "B",
+          "legendFormat": "failed",
           "range": true,
-          "legendFormat": "failed"
+          "refId": "B"
         }
       ],
-      "description": "Messages accepted and rejected by ntfy, per minute."
+      "title": "Messages published per minute",
+      "type": "timeseries"
     },
     {
-      "id": 8,
-      "type": "timeseries",
-      "title": "Publish duration",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "description": "Time taken by the most recent publish.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 8,
@@ -528,40 +553,7 @@
         "x": 12,
         "y": 4
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "showPoints": "never",
-            "spanNulls": false,
-            "axisPlacement": "auto",
-            "pointSize": 5,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            }
-          },
-          "unit": "ms",
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 8,
       "options": {
         "legend": {
           "calcs": [
@@ -585,26 +577,18 @@
           },
           "editorMode": "code",
           "expr": "ntfy_message_publish_duration_ms{job=\"ntfy\"}",
-          "refId": "A",
+          "legendFormat": "duration",
           "range": true,
-          "legendFormat": "duration"
+          "refId": "A"
         }
       ],
-      "description": "Time taken by the most recent publish."
+      "title": "Publish duration",
+      "type": "timeseries"
     },
     {
-      "id": 9,
-      "type": "timeseries",
-      "title": "HTTP requests by status code",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 12
       },
       "fieldConfig": {
         "defaults": {
@@ -612,34 +596,40 @@
             "mode": "palette-classic"
           },
           "custom": {
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
             "fillOpacity": 10,
             "gradientMode": "none",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
-            "pointSize": 5,
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             }
           },
-          "unit": "reqps",
           "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               }
             ]
-          }
+          },
+          "unit": "reqps"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "id": 9,
       "options": {
         "legend": {
           "calcs": [
@@ -663,19 +653,52 @@
           },
           "editorMode": "code",
           "expr": "sum by (http_code) (rate(ntfy_http_requests_total[5m]))",
-          "refId": "A",
+          "legendFormat": "{{http_code}}",
           "range": true,
-          "legendFormat": "{{http_code}}"
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "HTTP requests by status code",
+      "type": "timeseries"
     },
     {
-      "id": 10,
-      "type": "timeseries",
-      "title": "HTTP 4xx and 5xx per minute",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "description": "Rejected requests. 401 and 403 mean a client has missing or wrong credentials.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 8,
@@ -683,40 +706,7 @@
         "x": 12,
         "y": 12
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "showPoints": "never",
-            "spanNulls": false,
-            "axisPlacement": "auto",
-            "pointSize": 5,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            }
-          },
-          "unit": "short",
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 10,
       "options": {
         "legend": {
           "calcs": [
@@ -740,26 +730,18 @@
           },
           "editorMode": "code",
           "expr": "sum by (http_code) (rate(ntfy_http_requests_total{http_code=~\"4..|5..\"}[5m])) * 60",
-          "refId": "A",
+          "legendFormat": "{{http_code}}",
           "range": true,
-          "legendFormat": "{{http_code}}"
+          "refId": "A"
         }
       ],
-      "description": "Rejected requests. 401 and 403 mean a client has missing or wrong credentials."
+      "title": "HTTP 4xx and 5xx per minute",
+      "type": "timeseries"
     },
     {
-      "id": 11,
-      "type": "timeseries",
-      "title": "Subscribers, topics and visitors",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 20
       },
       "fieldConfig": {
         "defaults": {
@@ -767,34 +749,40 @@
             "mode": "palette-classic"
           },
           "custom": {
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
             "fillOpacity": 10,
             "gradientMode": "none",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
-            "pointSize": 5,
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             }
           },
-          "unit": "short",
           "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               }
             ]
-          }
+          },
+          "unit": "short"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
+      "id": 11,
       "options": {
         "legend": {
           "calcs": [
@@ -818,9 +806,9 @@
           },
           "editorMode": "code",
           "expr": "ntfy_subscribers_total{job=\"ntfy\"}",
-          "refId": "A",
+          "legendFormat": "subscribers",
           "range": true,
-          "legendFormat": "subscribers"
+          "refId": "A"
         },
         {
           "datasource": {
@@ -829,9 +817,9 @@
           },
           "editorMode": "code",
           "expr": "ntfy_topics_total{job=\"ntfy\"}",
-          "refId": "B",
+          "legendFormat": "topics",
           "range": true,
-          "legendFormat": "topics"
+          "refId": "B"
         },
         {
           "datasource": {
@@ -840,19 +828,52 @@
           },
           "editorMode": "code",
           "expr": "ntfy_visitors_total{job=\"ntfy\"}",
-          "refId": "C",
+          "legendFormat": "visitors",
           "range": true,
-          "legendFormat": "visitors"
+          "refId": "C"
         }
-      ]
+      ],
+      "title": "Subscribers, topics and visitors",
+      "type": "timeseries"
     },
     {
-      "id": 12,
-      "type": "timeseries",
-      "title": "Cached messages and attachments",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
+      },
+      "description": "Cached message count and total attachment size in bytes.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "none",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 8,
@@ -860,40 +881,7 @@
         "x": 12,
         "y": 20
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "showPoints": "never",
-            "spanNulls": false,
-            "axisPlacement": "auto",
-            "pointSize": 5,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            }
-          },
-          "unit": "short",
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 12,
       "options": {
         "legend": {
           "calcs": [
@@ -917,9 +905,9 @@
           },
           "editorMode": "code",
           "expr": "ntfy_messages_cached_total{job=\"ntfy\"}",
-          "refId": "A",
+          "legendFormat": "cached messages",
           "range": true,
-          "legendFormat": "cached messages"
+          "refId": "A"
         },
         {
           "datasource": {
@@ -928,26 +916,18 @@
           },
           "editorMode": "code",
           "expr": "ntfy_attachments_total_size{job=\"ntfy\"}",
-          "refId": "B",
+          "legendFormat": "attachment bytes",
           "range": true,
-          "legendFormat": "attachment bytes"
+          "refId": "B"
         }
       ],
-      "description": "Cached message count and total attachment size in bytes."
+      "title": "Cached messages and attachments",
+      "type": "timeseries"
     },
     {
-      "id": 13,
-      "type": "timeseries",
-      "title": "Memory",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 0,
-        "y": 28
       },
       "fieldConfig": {
         "defaults": {
@@ -955,34 +935,40 @@
             "mode": "palette-classic"
           },
           "custom": {
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
             "fillOpacity": 10,
             "gradientMode": "none",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
-            "pointSize": 5,
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             }
           },
-          "unit": "bytes",
           "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               }
             ]
-          }
+          },
+          "unit": "bytes"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 28
+      },
+      "id": 13,
       "options": {
         "legend": {
           "calcs": [
@@ -1006,25 +992,18 @@
           },
           "editorMode": "code",
           "expr": "process_resident_memory_bytes{job=\"ntfy\"}",
-          "refId": "A",
+          "legendFormat": "resident",
           "range": true,
-          "legendFormat": "resident"
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Memory",
+      "type": "timeseries"
     },
     {
-      "id": 14,
-      "type": "timeseries",
-      "title": "CPU",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 8,
-        "y": 28
       },
       "fieldConfig": {
         "defaults": {
@@ -1032,34 +1011,40 @@
             "mode": "palette-classic"
           },
           "custom": {
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
             "fillOpacity": 10,
             "gradientMode": "none",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
-            "pointSize": 5,
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             }
           },
-          "unit": "percentunit",
           "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               }
             ]
-          }
+          },
+          "unit": "percentunit"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 28
+      },
+      "id": 14,
       "options": {
         "legend": {
           "calcs": [
@@ -1083,25 +1068,18 @@
           },
           "editorMode": "code",
           "expr": "rate(process_cpu_seconds_total{job=\"ntfy\"}[5m])",
-          "refId": "A",
+          "legendFormat": "cpu",
           "range": true,
-          "legendFormat": "cpu"
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "CPU",
+      "type": "timeseries"
     },
     {
-      "id": 15,
-      "type": "timeseries",
-      "title": "Goroutines",
       "datasource": {
         "type": "prometheus",
         "uid": "$DS_PROMETHEUS_MAIN"
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 16,
-        "y": 28
       },
       "fieldConfig": {
         "defaults": {
@@ -1109,34 +1087,40 @@
             "mode": "palette-classic"
           },
           "custom": {
+            "axisPlacement": "auto",
             "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
             "fillOpacity": 10,
             "gradientMode": "none",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
             "showPoints": "never",
             "spanNulls": false,
-            "axisPlacement": "auto",
-            "pointSize": 5,
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             }
           },
-          "unit": "short",
           "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
-                "value": null
+                "color": "green"
               }
             ]
-          }
+          },
+          "unit": "short"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 28
+      },
+      "id": 15,
       "options": {
         "legend": {
           "calcs": [
@@ -1160,11 +1144,13 @@
           },
           "editorMode": "code",
           "expr": "go_goroutines{job=\"ntfy\"}",
-          "refId": "A",
+          "legendFormat": "goroutines",
           "range": true,
-          "legendFormat": "goroutines"
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Goroutines",
+      "type": "timeseries"
     }
   ],
   "preload": false,
@@ -1216,6 +1202,7 @@
     ]
   },
   "timezone": "browser",
-  "title": "ntfy Overview",
-  "uid": "ntfy-overview"
+  "title": "Ntfy Overview",
+  "uid": "ntfy-overview",
+  "weekStart": ""
 }
