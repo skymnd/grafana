@@ -17,7 +17,7 @@ SSO via Authentik.
 
 Dashboards are edited in the Grafana UI and live in the `grafana_storage`
 volume. Git holds a backup with history in `dashboards/<folder>/<title>.json`.
-Nothing is provisioned from these files, so the repo never changes Grafana.
+Dashboards are not provisioned from these files, so importing them is manual.
 
 Imported dashboards:
 - [Authentik](https://grafana.com/grafana/dashboards/14837-authentik/)
