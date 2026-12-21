@@ -25,6 +25,7 @@ Imported dashboards:
 - [Prometheus](https://grafana.com/grafana/dashboards/19268-prometheus/)
 - [Gitea](https://grafana.com/grafana/dashboards/13192-gitea/)
 - [Crowdsec](https://github.com/crowdsecurity/grafana-dashboards)
+- [Coder](https://github.com/coder/coder/tree/main/examples/monitoring/dashboards/grafana)
 
 ### Exporting
 
