@@ -1,0 +1,12 @@
+grafana_url   = "https://grafana.example.com"
+grafana_token = "glsa_service-account-token"
+
+# URLs as reachable from the Grafana container.
+prometheus_url    = "http://prometheus:9090"
+prometheus_nc_url = "http://prometheus-nc.example.com:9090"
+
+# Topic URL (template=grafana is appended) and the write-only grafana token from ntfy.
+ntfy_url   = "https://ntfy.example.com/grafana-outages"
+ntfy_token = "tk_replace-with-grafana-token"
+
+# alert_for = "15m"

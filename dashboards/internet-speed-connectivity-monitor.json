@@ -94,7 +94,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "afxyk69tp9xq8d"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -160,7 +160,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "expr": "internet_upload_speed{server_name=~\"$server\"}",
           "legendFormat": "{{server_name}}",

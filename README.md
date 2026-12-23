@@ -13,11 +13,25 @@ means.
 I've set up the environment variables to configure grafana with
 SSO via Authentik.
 
+## Terraform
+
+Datasources, dashboards, and alerting are managed with Terraform in
+[`terraform/`](terraform/README.md). The dashboard JSON in `dashboards/` is the
+source of truth, so changes made in the Grafana UI are overwritten on the next
+`terraform apply`.
+
 ## Dashboards
 
-Dashboards are edited in the Grafana UI and live in the `grafana_storage`
-volume. Git holds a backup with history in `dashboards/<folder>/<title>.json`.
-Dashboards are not provisioned from these files, so importing them is manual.
+Dashboards live in `dashboards/<title>.json`, and the Crowdsec ones in
+`dashboards/crowdsec/`. To change a dashboard:
+
+1. Edit it in the Grafana UI.
+2. Export it with Export > Export as JSON (leave "Export for sharing externally"
+   off) and save the file over the one in `dashboards/`.
+3. Commit it and run `terraform apply` in `terraform/`.
+
+A new dashboard is a new file in `dashboards/`. Reference the datasources by UID
+(`prometheus` or `prometheus-nc`) or through a datasource variable.
 
 Imported dashboards:
 - [Authentik](https://grafana.com/grafana/dashboards/14837-authentik/)
@@ -27,41 +41,12 @@ Imported dashboards:
 - [Crowdsec](https://github.com/crowdsecurity/grafana-dashboards)
 - [Coder](https://github.com/coder/coder/tree/main/examples/monitoring/dashboards/grafana)
 
-### Exporting
+## Alerting
 
-The `Export Grafana dashboards` workflow runs weekly (Saturday 23:00) and can be
-started manually. It runs `scripts/export-dashboards.sh` and commits any change
-under `dashboards/` to the default branch as `grafana-bot`. Dashboards that were
-deleted in Grafana are removed from the repo.
-
-To run it by hand (needs `curl` and `jq`):
-
-```sh
-GRAFANA_URL=https://grafana.domain.tld GRAFANA_TOKEN=<token> ./scripts/export-dashboards.sh
-```
-
-Setup:
-1. In Grafana, go to Administration > Users and access > Service accounts.
-   Create an account with the `Viewer` role and add a token.
-2. In Gitea, create a `grafana-bot` user and give it Write access to the Code
-   section of this repo (for example through a team that includes the repo). If
-   the default branch is protected, add the bot to the push allowlist.
-3. Create an access token for `grafana-bot` with the `write:repository` scope.
-4. In the Gitea repo settings, add the secrets `GRAFANA_URL`, `GRAFANA_TOKEN`
-   and `PUSH_TOKEN` (the token from step 3). All three are required. The
-   Actions runner must be able to reach `GRAFANA_URL`.
-
-### Restoring
-
-In Grafana, go to Dashboards > New > Import and upload the JSON file.
-The `uid` is kept, so the dashboard keeps its URL. Imported dashboards may ask
-you to pick a data source.
-
-### Future
-
-If data sources and alerts move to Terraform, give the data sources explicit
-UIDs so restored dashboards keep working. If git should become the source of
-truth, dashboards can be loaded with Grafana file provisioning instead.
+Alerts go to the `grafana-outages` topic on ntfy through the `ntfy` contact
+point. A service that is down for 15 minutes fires an alert, and a resolved
+notification follows. See [`terraform/README.md`](terraform/README.md) for the
+rules.
 
 ## Access
 

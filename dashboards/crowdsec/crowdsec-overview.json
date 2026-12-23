@@ -40,7 +40,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "afxyk69tp9xq8d"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -109,7 +109,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "exemplar": true,
           "expr": "count(cs_info)",
@@ -125,7 +125,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "afxyk69tp9xq8d"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -214,7 +214,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "exemplar": true,
           "expr": "sum(increase(cs_filesource_hits_total[$__interval])) by (instance)",
@@ -226,7 +226,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "exemplar": true,
           "expr": "sum(increase(cs_journalctlsource_hits_total[$__interval])) by (instance)",
@@ -237,7 +237,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "exemplar": true,
           "expr": "sum(increase(cs_cloudwatch_stream_hits_total[$__interval])) by (instance)",
@@ -248,7 +248,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "exemplar": true,
           "expr": "sum(increase(cs_syslogsource_hits_total[$__interval])) by (instance)",
@@ -264,7 +264,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "afxyk69tp9xq8d"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -353,7 +353,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "expr": "sum(increase(cs_parser_hits_total[$__interval])) by (instance)",
           "interval": "",
@@ -369,7 +369,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "afxyk69tp9xq8d"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -458,7 +458,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "expr": "sum(increase(cs_bucket_overflowed_total[$__interval])) by (instance)",
           "interval": "",
@@ -486,7 +486,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "afxyk69tp9xq8d"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -538,7 +538,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "exemplar": true,
           "expr": "sum(cs_active_decisions)",
@@ -553,7 +553,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "afxyk69tp9xq8d"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -605,7 +605,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "exemplar": true,
           "expr": "sum(cs_alerts)",
@@ -620,7 +620,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "afxyk69tp9xq8d"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -705,7 +705,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "exemplar": true,
           "expr": "sum(cs_active_decisions) by (reason)",
@@ -720,7 +720,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "afxyk69tp9xq8d"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -805,7 +805,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "exemplar": true,
           "expr": "sum(cs_active_decisions) by (action)",
@@ -830,7 +830,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "gridPos": {
             "h": 9,
@@ -847,7 +847,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "afxyk69tp9xq8d"
+                "uid": "prometheus"
               },
               "expr": "sum(increase(cs_node_hits_ok_total[$__interval])) by (name)",
               "format": "time_series",
@@ -865,7 +865,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "gridPos": {
             "h": 9,
@@ -882,7 +882,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "afxyk69tp9xq8d"
+                "uid": "prometheus"
               },
               "expr": "sum(increase(cs_node_hits_ko_total[$__interval])) by (name)",
               "interval": "",
@@ -912,7 +912,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "gridPos": {
             "h": 9,
@@ -929,7 +929,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "afxyk69tp9xq8d"
+                "uid": "prometheus"
               },
               "expr": "sum(increase(cs_bucket_created_total[$__interval])) by (name)",
               "interval": "",
@@ -945,7 +945,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "gridPos": {
             "h": 8,
@@ -962,7 +962,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "afxyk69tp9xq8d"
+                "uid": "prometheus"
               },
               "expr": "sum(increase(cs_bucket_overflowed_total[$__interval])) by (name)",
               "interval": "",
@@ -978,7 +978,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "afxyk69tp9xq8d"
+            "uid": "prometheus"
           },
           "gridPos": {
             "h": 9,
@@ -995,7 +995,7 @@
             {
               "datasource": {
                 "type": "prometheus",
-                "uid": "afxyk69tp9xq8d"
+                "uid": "prometheus"
               },
               "expr": "sum(cs_buckets) by (name)",
               "interval": "",
