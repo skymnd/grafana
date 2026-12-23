@@ -19,7 +19,6 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
-  "links": [],
   "liveNow": false,
   "panels": [
     {
@@ -53,7 +52,8 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "red"
+                "color": "red",
+                "value": null
               },
               {
                 "color": "green",
@@ -62,8 +62,7 @@
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 4,
@@ -89,6 +88,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -115,18 +115,17 @@
             "mode": "thresholds"
           },
           "decimals": 0,
-          "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 4,
@@ -152,6 +151,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -178,12 +178,12 @@
             "mode": "thresholds"
           },
           "decimals": 0,
-          "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               },
               {
                 "color": "red",
@@ -192,8 +192,7 @@
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 4,
@@ -219,6 +218,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -244,18 +244,17 @@
           "color": {
             "mode": "thresholds"
           },
-          "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 4,
@@ -281,6 +280,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -306,18 +306,17 @@
           "color": {
             "mode": "thresholds"
           },
-          "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 4,
@@ -343,6 +342,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -368,18 +368,17 @@
           "color": {
             "mode": "thresholds"
           },
-          "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 4,
@@ -405,6 +404,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -451,13 +451,13 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 8,
@@ -481,6 +481,7 @@
           "sort": "desc"
         }
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -539,13 +540,13 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "ms"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 8,
@@ -569,6 +570,7 @@
           "sort": "desc"
         }
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -615,13 +617,13 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "reqps"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 8,
@@ -645,6 +647,7 @@
           "sort": "desc"
         }
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -692,13 +695,13 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 8,
@@ -722,6 +725,7 @@
           "sort": "desc"
         }
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -768,13 +772,13 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 8,
@@ -798,6 +802,7 @@
           "sort": "desc"
         }
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -867,13 +872,13 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 8,
@@ -897,6 +902,7 @@
           "sort": "desc"
         }
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -954,13 +960,13 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "bytes"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 8,
@@ -984,6 +990,7 @@
           "sort": "desc"
         }
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -1030,13 +1037,13 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "percentunit"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 8,
@@ -1060,6 +1067,7 @@
           "sort": "desc"
         }
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -1106,13 +1114,13 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green"
+                "color": "green",
+                "value": null
               }
             ]
           },
           "unit": "short"
-        },
-        "overrides": []
+        }
       },
       "gridPos": {
         "h": 8,
@@ -1136,6 +1144,7 @@
           "sort": "desc"
         }
       },
+      "pluginVersion": "",
       "targets": [
         {
           "datasource": {
@@ -1203,6 +1212,5 @@
   },
   "timezone": "browser",
   "title": "Ntfy Overview",
-  "uid": "ntfy-overview",
-  "weekStart": ""
+  "uid": "ntfy-overview"
 }
