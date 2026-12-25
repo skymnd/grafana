@@ -40,6 +40,7 @@ Imported dashboards:
 - [Gitea](https://grafana.com/grafana/dashboards/13192-gitea/)
 - [Crowdsec](https://github.com/crowdsecurity/grafana-dashboards)
 - [Coder](https://github.com/coder/coder/tree/main/examples/monitoring/dashboards/grafana)
+- [LiteLLM](https://github.com/BerriAI/litellm/tree/main/litellm/integrations/prometheus_helpers/grafana_dashboards/dashboard_all_metrics)
 
 ## Alerting
 
