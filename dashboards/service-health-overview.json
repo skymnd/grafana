@@ -968,12 +968,12 @@
             "type": "prometheus",
             "uid": "$DS_PROMETHEUS_MAIN"
           },
-          "expr": "min(up{job=\"internet_speed\"})",
+          "expr": "min(up{job=\"internet-speed\"})",
           "instant": true,
           "refId": "A"
         }
       ],
-      "title": "internet_speed",
+      "title": "internet-speed",
       "type": "stat"
     },
     {
@@ -1600,12 +1600,12 @@
             "type": "prometheus",
             "uid": "$DS_PROMETHEUS_MAIN"
           },
-          "expr": "min(up{job=\"traefik_public\"})",
+          "expr": "min(up{job=\"traefik-public\"})",
           "instant": true,
           "refId": "A"
         }
       ],
-      "title": "traefik_public",
+      "title": "traefik-public",
       "type": "stat"
     },
     {

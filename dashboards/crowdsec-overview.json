@@ -15,7 +15,7 @@
       }
     ]
   },
-  "description": "CrowdSec v1.7.8 agent monitored via the crowdsec Prometheus job. Covers active decisions, alerts, the AppSec engine, detection buckets, the Local API (LAPI), Go runtime health and scrape health. Note: the scrape config exposes two instances (traefik_public:6060 and a literal ${TRAEFIK_PUBLIC_IP}:6060 target); use the Instance variable to select or combine them.",
+  "description": "CrowdSec v1.7.8 agent monitored via the crowdsec Prometheus job. Covers active decisions, alerts, the AppSec engine, detection buckets, the Local API (LAPI), Go runtime health and scrape health. Note: the scrape config exposes two instances (traefik-public:6060 and a literal ${TRAEFIK_PUBLIC_IP}:6060 target); use the Instance variable to select or combine them.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
