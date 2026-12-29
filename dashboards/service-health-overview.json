@@ -91,7 +91,7 @@
             "type": "prometheus",
             "uid": "$DS_PROMETHEUS_MAIN"
           },
-          "expr": "min((up{job!~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"} or probe_success{job=~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"}))",
+          "expr": "min((up{job!~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|mealie|truenas|truenas_nfs\"} or probe_success{job=~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|mealie|truenas|truenas_nfs\"}))",
           "hide": true,
           "instant": true,
           "refId": "A"
@@ -197,7 +197,7 @@
             "type": "prometheus",
             "uid": "$DS_PROMETHEUS_MAIN"
           },
-          "expr": "sum((up{job!~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"} or probe_success{job=~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"}) == 1)",
+          "expr": "sum((up{job!~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|mealie|truenas|truenas_nfs\"} or probe_success{job=~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|mealie|truenas|truenas_nfs\"}) == 1)",
           "hide": true,
           "instant": true,
           "refId": "A"
@@ -1137,7 +1137,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "$DS_PROMETHEUS_NC"
+        "uid": "$DS_PROMETHEUS_MAIN"
       },
       "fieldConfig": {
         "defaults": {
@@ -1179,6 +1179,85 @@
         "w": 4,
         "x": 20,
         "y": 10
+      },
+      "id": 50,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.3.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "$DS_PROMETHEUS_MAIN"
+          },
+          "expr": "min(probe_success{job=\"mealie\"})",
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "title": "mealie",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$DS_PROMETHEUS_NC"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 14
       },
       "id": 26,
       "options": {
@@ -1256,7 +1335,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 0,
+        "x": 4,
         "y": 14
       },
       "id": 45,
@@ -1335,7 +1414,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 4,
+        "x": 8,
         "y": 14
       },
       "id": 16,
@@ -1414,7 +1493,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 8,
+        "x": 12,
         "y": 14
       },
       "id": 27,
@@ -1493,7 +1572,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 12,
+        "x": 16,
         "y": 14
       },
       "id": 17,
@@ -1572,7 +1651,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 16,
+        "x": 20,
         "y": 14
       },
       "id": 18,
@@ -1651,8 +1730,8 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 20,
-        "y": 14
+        "x": 0,
+        "y": 18
       },
       "id": 24,
       "options": {
@@ -1730,7 +1809,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 0,
+        "x": 4,
         "y": 18
       },
       "id": 44,
@@ -1809,7 +1888,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 4,
+        "x": 8,
         "y": 18
       },
       "id": 25,
@@ -1888,7 +1967,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 8,
+        "x": 12,
         "y": 18
       },
       "id": 19,
@@ -1967,7 +2046,7 @@
       "gridPos": {
         "h": 4,
         "w": 4,
-        "x": 12,
+        "x": 16,
         "y": 18
       },
       "id": 22,
@@ -2077,7 +2156,7 @@
             "type": "prometheus",
             "uid": "$DS_PROMETHEUS_MAIN"
           },
-          "expr": "(up{job!~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"} or probe_success{job=~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|truenas|truenas_nfs\"}) == 0",
+          "expr": "(up{job!~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|mealie|truenas|truenas_nfs\"} or probe_success{job=~\"vaultwarden|adguard|adguard_dns|wgdashboard|jellyfin|mealie|truenas|truenas_nfs\"}) == 0",
           "format": "table",
           "instant": true,
           "refId": "A"

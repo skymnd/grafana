@@ -6,7 +6,7 @@ locals {
 
   # Jobs on the main Prometheus that are blackbox probes (probe_success). Every
   # other job there is a scraped target (up). Keep in sync with prom-docker.
-  probe_jobs = "adguard|adguard_dns|jellyfin|vaultwarden|wgdashboard|truenas|truenas_nfs"
+  probe_jobs = "adguard|adguard_dns|jellyfin|mealie|vaultwarden|wgdashboard|truenas|truenas_nfs"
 
   # Each rule alerts once per series (job and instance) when the value is below 1.
   service_rules = {
